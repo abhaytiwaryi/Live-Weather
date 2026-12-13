@@ -3,7 +3,7 @@ import React from 'react'
 const CurrentWeather = () => {
   return (
     <div className='flex flex-col items-center gap-3'>
-        <h1 className='font-bold text-3xl'>Hilsa</h1>
+        <h1 className='font-bold text-3xl'>Nalanda</h1>
         <div className='flex'>
             <span className='text-9xl font-medium'>19</span>
             <span className='text-5xl'>°</span>
