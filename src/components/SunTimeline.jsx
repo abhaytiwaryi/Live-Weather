@@ -18,7 +18,7 @@ export default function SunTimeline({data}) {
 
   const getUvLabel = () => {
     if(UV <= 2) return "Low sun";
-    if(UV <= 5) return "Mid sun";
+    if(UV <= 5) return "Mild sun";
     if(UV <= 7) return "High sun";
     return "Very high sun";
   };

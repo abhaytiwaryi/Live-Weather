@@ -1,15 +1,17 @@
 import { Sun } from 'lucide-react'
 import React from 'react'
 
-const HourlyForecast = () => {
-    const hourlyData = [
-    { temp: '19°', time: 'Now' },
-    { temp: '22°', time: '12' },
-    { temp: '23°', time: '15' },
-    { temp: '21°', time: '18' },
-    { temp: '17°', time: '21' },
-    { temp: '15°', time: '00' },
-  ]
+const HourlyForecast = ({data}) => {
+   const currentHour = data.current.time.slice(0, 13);
+const startIndex = data.hourly.time.findIndex((t) => t.startsWith(currentHour));
+
+const hourlyData = [0, 3, 6, 9, 12, 15].map((offset) => {
+  const index = startIndex + offset;
+  return {
+    temp: Math.round(data.hourly.temperature_2m[index]) + "°",
+    time: offset === 0 ? "Now" : data.hourly.time[index].split("T")[1].slice(0, 2),
+  };
+});
   return (
     <div className='w-full flex flex-col rounded-3xl bg-white/30 backdrop-blur-md border border-white/50'>
         <div className='flex justify-between p-3'>
