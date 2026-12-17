@@ -1,3 +1,4 @@
+
 export default function WeeklyForecast() {
   const days = [
     { day: "Today", temp: "21°", height: "h-3/4", color: "bg-slate-600" },
