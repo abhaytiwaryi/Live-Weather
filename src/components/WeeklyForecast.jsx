@@ -1,14 +1,26 @@
 
-export default function WeeklyForecast() {
-  const days = [
-    { day: "Today", temp: "21°", height: "h-3/4", color: "bg-slate-600" },
-    { day: "Wed", temp: "23°", height: "h-full", color: "bg-slate-400/50" },
-    { day: "Thu", temp: "19°", height: "h-1/2", color: "bg-gradient-to-b from-orange-400 to-red-500" },
-    { day: "Fri", temp: "20°", height: "h-full", color: "bg-slate-400/50" },
-    { day: "Sat", temp: "24°", height: "h-full", color: "bg-slate-400/50" },
-    { day: "Sun", temp: "25°", height: "h-full", color: "bg-slate-400/50" },
-    { day: "Mon", temp: "22°", height: "h-full", color: "bg-slate-400/50" },
-  ];
+export default function WeeklyForecast({data}) {
+  
+  const days = data.daily.time.map((dateStr, index) => {
+    return {
+      day: index === 0 ? "Today" : new Date(dateStr).toLocaleDateString('en-US', {weekday: 'short'}),
+      temp: Math.round(data.daily.temperature_2m_max[index]) + "°",
+      height: "h-full",
+      color: "bg-slate-400/50",
+    }
+  })
+
+  const getBarHeight = (temp) => {
+    if(temp < 10) return "h-1/3"
+    if(temp <= 20) return "h-2/3"
+      return "h-full"
+  }
+  const getBarColor = (temp) => {
+    if(temp < 10) return "bg-blue-200"
+    if(temp < 20) return "bg-red-200"
+    if(temp < 30) return "bg-red-400"
+      return "bg-red-600"
+  }
 
   return (
     <div className="w-full">
@@ -28,10 +40,10 @@ export default function WeeklyForecast() {
               {/* Outer Thermometer Tube */}
               <div className="w-2 h-8 rounded-full bg-slate-300/60 overflow-hidden flex flex-col justify-end">
                 {/* Inner Colored Bar */}
-                <div className={`w-full rounded-full ${item.height} ${item.color}`} />
+                <div className={`w-full rounded-full ${getBarHeight(parseInt(item.temp))} ${getBarColor(parseInt(item.temp))}`} />
               </div>
 
-              <span className={`text-xs ${item.day === "Thu" ? "font-bold text-red-500" : "text-slate-600"}`}>
+              <span className="text-slate-500 text-xs">
                 {item.day}
               </span>
             </div>
