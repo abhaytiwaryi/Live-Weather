@@ -45,7 +45,7 @@ const App = () => {
   }
 
   useEffect(() => {
-    fetchWeather('Nalanda')
+    fetchWeather('Berlin')
   }, [])
   return (
     <div className='w-full min-h-screen flex flex-col items-center p-5 bg-linear-to-b from-blue-300 via-orange-300 to-orange-50 overflow-y-auto gap-3'>

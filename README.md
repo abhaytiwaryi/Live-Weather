@@ -57,7 +57,7 @@ Follow these steps to run the project locally on your machine:
 
 > *Tip: Take a screenshot of your app, save it in your project folder (e.g., `preview.png`), and replace the link below:*
 >
-> `![App Preview](./preview.png)`
+> `![App Preview](image.png)`
 
 ---
 
