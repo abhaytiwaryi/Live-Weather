@@ -6,6 +6,7 @@ import HourlyForecast from './components/HourlyForecast'
 import WeeklyForecast from './components/WeeklyForecast'
 import WeatherAlert from './components/WeatherAlert'
 import { Loader } from 'lucide-react'
+import Aqi from './components/Aqi'
 
 const App = () => {
   const [weatherData, setWeatherData] = useState(null)
@@ -59,6 +60,7 @@ const App = () => {
             <SunTimeline data={weatherData}/>
             <HourlyForecast data={weatherData}/>
             <WeeklyForecast data={weatherData}/>
+            <Aqi />
             <WeatherAlert data={weatherData}/>
           </>
         )
