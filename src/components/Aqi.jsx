@@ -1,16 +1,26 @@
 import { Wind } from 'lucide-react';
 const Aqi = () => {
-    const aqi = 150;
+    const aqi = 300;
+
+    const aqiQuality = () => {
+        if(aqi <= 50) return 'Good'
+        if(aqi <= 100) return 'Satisfactory'
+        if(aqi <= 200) return 'Moderate'
+        if(aqi <= 300) return 'poor'
+        if(aqi <= 400) return 'very poor'
+         return 'Severe'
+    }
+
   return (
     <div className='w-full p-4 flex flex-col rounded-3xl bg-white/30 border border-white/50 backdrop-blur-md shadow-sm gap-3'>
         <div className="flex justify-between">
             <h2 className='flex gap-2'><Wind color='#808080' />Air Quality</h2>
-            <span className='text-xs px-2 py-1 rounded-full bg-green-200'>🟢Good</span>
+            <span className='text-xs px-2 py-1 rounded-full bg-green-200'>{aqiQuality(aqi)}</span>
         </div>
 
         <div className='flex flex-col'>
             <div className='flex gap-2 items-end'>
-                <h1 className='text-4xl font-bold'>42</h1>
+                <h1 className='text-4xl font-bold'>{aqi}</h1>
                 <span className='text-gray-400 text-lg'>AQI</span>
             </div>
             <span className='text-gray-500'>Clean air • Great for outdoor activities</span>

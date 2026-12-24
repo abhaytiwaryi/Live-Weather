@@ -49,23 +49,25 @@ const App = () => {
     fetchWeather('Jaisalmer')
   }, [])
   return (
-    <div className='w-full min-h-screen flex flex-col items-center p-5 bg-linear-to-b from-blue-300 via-orange-300 to-orange-50 overflow-y-auto gap-3'>
-      <Searchbar onSearch={fetchWeather} error={error} />
-      {loading ? (
-        <Loader size={50} color="#000000" strokeWidth={2.25}/>
-      ) : (
-        weatherData && (
-          <>
-            <CurrentWeather data={weatherData} />
-            <SunTimeline data={weatherData}/>
-            <HourlyForecast data={weatherData}/>
-            <WeeklyForecast data={weatherData}/>
-            <Aqi />
-            <WeatherAlert data={weatherData}/>
-          </>
-        )
-      )}
-      
+    <div className='w-full min-h-screen bg-linear-to-b from-blue-300 via-orange-300 to-orange-50 flex justify-center items-center'>
+      <div className='md:w-100 md:h-screen rounded-2xl scrollbar-none flex flex-col items-center p-5 bg-linear-to-b from-blue-300 via-orange-300 to-orange-50 overflow-y-auto gap-3 shadow-lg'>
+        <Searchbar onSearch={fetchWeather} error={error} />
+        {loading ? (
+          <Loader size={50} color="#000000" strokeWidth={2.25}/>
+        ) : (
+          weatherData && (
+            <>
+              <CurrentWeather data={weatherData} />
+              <SunTimeline data={weatherData}/>
+              <HourlyForecast data={weatherData}/>
+              <WeeklyForecast data={weatherData}/>
+              <Aqi />
+              <WeatherAlert data={weatherData}/>
+            </>
+          )
+        )}
+        
+      </div>
     </div>
   )
 }
