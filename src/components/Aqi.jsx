@@ -1,6 +1,6 @@
 import { Wind } from 'lucide-react';
 const Aqi = () => {
-    const aqi = 400;
+    const aqi = 300;
 
     const aqiQuality = () => {
         if(aqi <= 50) return 'Good'
