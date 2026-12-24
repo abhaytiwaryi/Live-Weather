@@ -4,11 +4,11 @@ const Aqi = ({aqi}) => {
     
     const aqiQuality = () => {
         if(aqi <= 50) return 'Good'
-        if(aqi <= 100) return 'Satisfactory'
-        if(aqi <= 200) return 'Moderate'
-        if(aqi <= 300) return 'poor'
-        if(aqi <= 400) return 'very poor'
-         return 'Severe'
+        if(aqi <= 100) return 'Moderate'
+        if(aqi <= 150) return 'unhealthy for sensitive groups'
+        if(aqi <= 200) return 'unhealthy'
+        if(aqi <= 300) return 'very unhealthy'
+         return 'Hazardous'
     }
 
   return (
@@ -34,7 +34,7 @@ const Aqi = ({aqi}) => {
                 <div className='flex-1 bg-red-500'></div>
                 <div className='flex-1 bg-purple-500'></div>
             </div>
-            <div className='absolute w-4 h-4 rounded-full top-1/2 bg-green-500 border-2 border-white -translate-x-1/2 -translate-y-1/2' style={{ left: `${(AQI / 300) * 100}%`}}></div>
+            <div className='absolute w-4 h-4 rounded-full top-1/2 bg-green-500 border-2 border-white -translate-x-1/2 -translate-y-1/2' style={{ left: `${(AQI / 400) * 100}%`}}></div>
         </div>
         
     </div>
