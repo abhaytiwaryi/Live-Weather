@@ -12,6 +12,7 @@ const App = () => {
   const [weatherData, setWeatherData] = useState(null)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
+  const [aqiData, setAqiData] = useState(null)
 
   const fetchWeather = async (cityName) => {
     try{
@@ -37,6 +38,13 @@ const App = () => {
       )
       const data = await weatherRes.json()
 
+      const aqiRes = await fetch(`https://air-quality-api.open-meteo.com/v1/air-quality?latitude=${latitude}&longitude=${longitude}&current=us_aqi&timezone=auto`)
+
+      const aqiData = await aqiRes.json()
+      setAqiData(aqiData.current.us_aqi);
+      
+      
+
       setWeatherData({city: name, ...data})
     } catch (err) {
       setError("something went wrong. Please try again.")
@@ -61,7 +69,7 @@ const App = () => {
               <SunTimeline data={weatherData}/>
               <HourlyForecast data={weatherData}/>
               <WeeklyForecast data={weatherData}/>
-              <Aqi />
+              <Aqi aqi={aqiData}/>
               <WeatherAlert data={weatherData}/>
             </>
           )
