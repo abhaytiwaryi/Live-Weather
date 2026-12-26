@@ -15,7 +15,7 @@ const Aqi = ({aqi}) => {
     <div className='w-full p-4 flex flex-col rounded-3xl bg-white/30 border border-white/50 backdrop-blur-md shadow-sm gap-3'>
         <div className="flex justify-between">
             <h2 className='flex gap-2'><Wind color='#808080' />Air Quality</h2>
-            <span className='text-xs px-2 py-1 rounded-full bg-white'>{aqiQuality(AQI)}</span>
+            <span className='text-xs px-2 py-1 rounded-full bg-green-200'>{aqiQuality(AQI)}</span>
         </div>
 
         <div className='flex flex-col'>
@@ -34,7 +34,7 @@ const Aqi = ({aqi}) => {
                 <div className='flex-1 bg-red-500'></div>
                 <div className='flex-1 bg-purple-500'></div>
             </div>
-            <div className='absolute w-4 h-4 rounded-full top-1/2 bg-green-500 border-2 border-white -translate-x-1/2 -translate-y-1/2' style={{ left: `${(AQI / 400) * 100}%`}}></div>
+            <div className='absolute w-4 h-4 rounded-full top-1/2 bg-white border-2 border-white -translate-x-1/2 -translate-y-1/2' style={{ left: `${(AQI / 400) * 100}%`}}></div>
         </div>
         
     </div>
