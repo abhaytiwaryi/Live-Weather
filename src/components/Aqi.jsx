@@ -34,7 +34,7 @@ const Aqi = ({aqi}) => {
                 <div className='flex-1 bg-red-500'></div>
                 <div className='flex-1 bg-purple-500'></div>
             </div>
-            <div className='absolute w-4 h-4 rounded-full top-1/2 bg-white border-2 border-white -translate-x-1/2 -translate-y-1/2' style={{ left: `${(AQI / 400) * 100}%`}}></div>
+            <div className='absolute w-4 h-4 rounded-full top-1/2 bg-white border-2 border-green-500 -translate-x-1/2 -translate-y-1/2' style={{ left: `${(AQI / 400) * 100}%`}}></div>
         </div>
         
     </div>
